@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K.AI Code-B1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#eee;font-family:Arial}
+header{padding:18px;background:#111827;color:#60a5fa;font-size:23px;font-weight:bold}
+main{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:15px}
+section{background:#111827;border:1px solid #293449;border-radius:12px;overflow:hidden}
+h3{padding:12px;margin:0;color:#93c5fd}
+textarea{width:100%;height:350px;background:#0d1424;color:#d1e7ff;padding:15px;border:0;resize:vertical;font:14px monospace}
+iframe{width:100%;height:350px;background:white;border:0}
+button{background:#2563eb;color:white;border:0;padding:12px;border-radius:8px;cursor:pointer;margin:8px}
+input{padding:12px;background:#0d1424;color:white;border:1px solid #374151;border-radius:8px;width:75%}
+#chat{padding:12px;min-height:100px}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>K.AI Code-B1</header>
+<main>
+<section>
+<h3>AI Asistanı</h3>
+<div id="chat">Merhaba! K.AI Code-B1'e hoş geldin.</div>
+<input id="prompt" placeholder="Ne oluşturmak istiyorsun?">
+<button onclick="askAI()">Gönder</button>
+</section>
+<section>
+<h3>Kod Editörü</h3>
+<textarea id="code" oninput="runCode()" spellcheck="false" placeholder="HTML kodunu buraya yaz..."></textarea>
+<button onclick="copyCode()">Kodu Kopyala</button>
+<h3>Canlı Önizleme</h3>
+<iframe id="preview" sandbox="allow-scripts"></iframe>
+</section>
+</main>
+<script>
+function runCode(){
+ document.getElementById("preview").srcdoc=
+ document.getElementById("code").value;
+}
+function copyCode(){
+ navigator.clipboard.writeText(
+ document.getElementById("code").value
+ );
+ alert("Kod kopyalandı!");
+}
+function askAI(){
+ const p=document.getElementById("prompt");
+ if(!p.value.trim())return;
+ document.getElementById("chat").textContent=
+ "AI bağlantısı henüz kurulmadı. Qwen modelini sonraki aşamada bağlayacağız. İsteğin: "+p.value;
+ p.value="";
+}
+</script>
+</body>
+</html>
